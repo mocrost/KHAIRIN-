@@ -81,4 +81,228 @@
 <footer><span>☾ KHAIRIN</span><span data-i18n="footer">Un projet indépendant en développement au Maroc.</span><a href="#home">↑</a></footer>
 <script src="app.js"></script>
 <link rel="stylesheet" href="cv-builder.css">
-<script src="cv-builder.js"></script></body></html>
+<script src="cv-builder.js"></script>
+<!-- KHAIRIN - JOB OFFERS AREA -->
+<section id="khairin-jobs">
+  <style>
+    #khairin-jobs {
+      padding: 45px 18px;
+      background: #f5f7f6;
+      color: #17251f;
+      border-radius: 16px;
+      margin: 25px auto;
+      max-width: 1100px;
+      font-family: Arial, sans-serif;
+    }
+    #khairin-jobs h2 { font-size: 28px; margin-bottom: 8px; }
+    #khairin-jobs .job-intro { color: #53645b; margin-bottom: 22px; }
+    #khairin-jobs .job-search {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    #khairin-jobs input, #khairin-jobs select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd8d0;
+      border-radius: 9px;
+      background: white;
+      box-sizing: border-box;
+      font-size: 15px;
+    }
+    #khairin-jobs .job-card {
+      background: white;
+      border: 1px solid #e0e8e2;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 12px 0;
+    }
+    #khairin-jobs .job-card h3 { margin: 0 0 9px; }
+    #khairin-jobs .job-meta { color: #607267; font-size: 14px; }
+    #khairin-jobs .job-link {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 11px 17px;
+      background: #16834e;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    #khairin-jobs .job-note { font-size: 12px; color: #718078; }
+    @media(max-width:550px) {
+      #khairin-jobs .job-search { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <h2 id="kj-title">Offres d'emploi</h2>
+  <p class="job-intro" id="kj-intro">
+    Trouvez des opportunités professionnelles au Maroc.
+  </p>
+
+  <div class="job-search">
+    <input id="kj-keyword" type="search"
+      placeholder="Métier, compétence ou mot-clé">
+    <select id="kj-city">
+      <option value="">Toutes les villes</option>
+      <option>Casablanca</option>
+      <option>Rabat</option>
+      <option>Marrakech</option>
+      <option>Tanger</option>
+      <option>Fès</option>
+      <option>Agadir</option>
+      <option>Meknès</option>
+      <option>Oujda</option>
+    </select>
+  </div>
+
+  <div id="kj-results" aria-live="polite"></div>
+
+  <p class="job-note" id="kj-note">
+    Exemples de démonstration : remplacez-les par des offres vérifiées.
+  </p>
+
+  <script>
+  (() => {
+    const root = document.getElementById("khairin-jobs");
+    if (root.dataset.ready) return;
+    root.dataset.ready = "1";
+
+    const jobs = [
+      {
+        title: "Assistant administratif",
+        city: "Casablanca",
+        type: "Temps plein",
+        company: "Exemple d'entreprise",
+        url: "https://www.anapec.org/"
+      },
+      {
+        title: "Développeur web",
+        city: "Rabat",
+        type: "Temps plein",
+        company: "Exemple d'entreprise",
+        url: "https://www.emploi.ma/"
+      },
+      {
+        title: "Commercial",
+        city: "Marrakech",
+        type: "Temps plein",
+        company: "Exemple d'entreprise",
+        url: "https://www.rekrute.com/"
+      },
+      {
+        title: "Technicien informatique",
+        city: "Tanger",
+        type: "Temps plein",
+        company: "Exemple d'entreprise",
+        url: "https://www.anapec.org/"
+      }
+    ];
+
+    const translations = {
+      fr: {
+        title: "Offres d'emploi",
+        intro: "Trouvez des opportunités professionnelles au Maroc.",
+        search: "Métier, compétence ou mot-clé",
+        all: "Toutes les villes",
+        type: "Temps plein",
+        company: "Entreprise",
+        apply: "Voir les offres",
+        note: "Exemples de démonstration : remplacez-les par des offres vérifiées.",
+        empty: "Aucune offre ne correspond à votre recherche."
+      },
+      en: {
+        title: "Job opportunities",
+        intro: "Find professional opportunities in Morocco.",
+        search: "Job title, skill or keyword",
+        all: "All cities",
+        type: "Full time",
+        company: "Company",
+        apply: "View opportunities",
+        note: "Demo examples: replace them with verified job offers.",
+        empty: "No jobs match your search."
+      },
+      ar: {
+        title: "فرص العمل",
+        intro: "اكتشف فرص العمل في المغرب.",
+        search: "المهنة أو المهارة أو كلمة البحث",
+        all: "جميع المدن",
+        type: "دوام كامل",
+        company: "الشركة",
+        apply: "عرض الفرص",
+        note: "أمثلة تجريبية: استبدلها بعروض عمل مؤكدة.",
+        empty: "لا توجد عروض تطابق بحثك."
+      }
+    };
+
+    const keyword = root.querySelector("#kj-keyword");
+    const city = root.querySelector("#kj-city");
+    const results = root.querySelector("#kj-results");
+
+    function language() {
+      const lang = (document.documentElement.lang || "fr").toLowerCase();
+      return lang.startsWith("ar") ? "ar" : lang.startsWith("en") ? "en" : "fr";
+    }
+
+    function render() {
+      const t = translations[language()];
+      const q = keyword.value.trim().toLowerCase();
+      const selectedCity = city.value;
+
+      root.querySelector("#kj-title").textContent = t.title;
+      root.querySelector("#kj-intro").textContent = t.intro;
+      keyword.placeholder = t.search;
+      city.options[0].textContent = t.all;
+      root.querySelector("#kj-note").textContent = t.note;
+
+      const filtered = jobs.filter(job =>
+        (!selectedCity || job.city === selectedCity) &&
+        (job.title + " " + job.company + " " + job.city)
+          .toLowerCase().includes(q)
+      );
+
+      results.innerHTML = "";
+
+      if (!filtered.length) {
+        results.textContent = t.empty;
+        return;
+      }
+
+      filtered.forEach(job => {
+        const card = document.createElement("article");
+        card.className = "job-card";
+
+        const title = document.createElement("h3");
+        title.textContent = job.title;
+
+        const meta = document.createElement("p");
+        meta.className = "job-meta";
+        meta.textContent = job.city + " · " + t.type + " · " + t.company + ": " + job.company;
+
+        const link = document.createElement("a");
+        link.className = "job-link";
+        link.href = job.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = t.apply;
+
+        card.append(title, meta, link);
+        results.appendChild(card);
+      });
+    }
+
+    keyword.addEventListener("input", render);
+    city.addEventListener("change", render);
+
+    new MutationObserver(render).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"]
+    });
+
+    render();
+  })();
+  </script>
+</section>
+<!-- END KHAIRIN JOB OFFERS -->
+</body></html>
