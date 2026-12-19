@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KHAIRIN - Espace Entreprises</title>
+  <meta name="description" content="Publiez gratuitement vos offres d'emploi sur KHAIRIN.">
+  <link rel="stylesheet" href="entreprises.css">
+</head>
+<body>
+
+<header>
+  <h1>KHAIRIN</h1>
+  <p>Opportunities for everyone</p>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="services-locaux.html">Services locaux</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>Espace Entreprises</h2>
+    <p>Publiez gratuitement vos offres d'emploi et trouvez vos futurs collaborateurs.</p>
+  </section>
+
+  <section class="form-section">
+    <h2>Publier une offre gratuitement</h2>
+
+    <form id="jobForm">
+      <label>Nom de l'entreprise</label>
+      <input name="company" required>
+
+      <label>Email professionnel</label>
+      <input type="email" name="email" required>
+
+      <label>Poste recherché</label>
+      <input name="position" required>
+
+      <label>Ville</label>
+      <input name="city" required>
+
+      <label>Secteur d'activité</label>
+      <select name="sector" required>
+        <option value="">Choisir un secteur</option>
+        <option>Construction</option>
+        <option>Restauration</option>
+        <option>Transport</option>
+        <option>Commerce</option>
+        <option>Informatique</option>
+        <option>Services</option>
+        <option>Autre</option>
+      </select>
+
+      <label>Type de contrat</label>
+      <select name="contract" required>
+        <option value="">Choisir</option>
+        <option>CDI</option>
+        <option>CDD</option>
+        <option>Intérim</option>
+        <option>Stage</option>
+        <option>Freelance</option>
+      </select>
+
+      <label>Description du poste</label>
+      <textarea name="description" rows="6" required></textarea>
+
+      <button type="submit">Envoyer pour validation</button>
+    </form>
+
+    <p id="message"></p>
+  </section>
+</main>
+
+<footer>
+  <p>© KHAIRIN - Opportunities for everyone</p>
+</footer>
+
+<script src="entreprises.js"></script>
+</body>
+</html>
