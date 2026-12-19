@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="KHAIRIN — opportunités d'emploi, formation et soutien aux petites entreprises au Maroc.">
+  <title>KHAIRIN — فرص أفضل للجميع</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="KHAIRIN accueil">
+    <span class="moon">☾</span><span>KHAIRIN</span>
+  </a>
+  <div class="top-actions">
+    <select id="lang" aria-label="Language">
+      <option value="fr">FR</option><option value="ar">دارجة</option><option value="en">EN</option>
+    </select>
+    <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+  </div>
+</header>
+<nav id="nav" class="nav">
+  <a href="#jobs" data-i18n="navJobs">Emploi</a>
+  <a href="#learning" data-i18n="navLearning">Formation</a>
+  <a href="#cv" data-i18n="navCv">Créer un CV</a>
+  <a href="#business" data-i18n="navBusiness">Petites entreprises</a>
+  <a href="#local" data-i18n="navLocal">Services locaux</a>
+</nav>
+<main>
+<section id="home" class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow" data-i18n="eyebrow">DES OPPORTUNITÉS POUR TOUS</p>
+    <h1 data-i18n="heroTitle">Votre prochaine opportunité commence ici.</h1>
+    <p class="lead" data-i18n="heroText">Emploi, formation et initiatives locales pour avancer au Maroc.</p>
+    <div class="hero-actions">
+      <a class="btn gold" href="#jobs" data-i18n="explore">Découvrir les opportunités</a>
+      <a class="btn outline" href="#join" data-i18n="join">Rejoindre KHAIRIN</a>
+    </div>
+  </div>
+  <div class="hero-mark" aria-hidden="true"><span>☾</span><b>K</b></div>
+</section>
+<section class="notice">
+  <strong data-i18n="noticeTitle">Une plateforme en construction</strong>
+  <p data-i18n="noticeText">Les liens ci-dessous renvoient vers des ressources externes. Vérifiez toujours les conditions, les dates et l'authenticité d'une annonce avant de postuler ou de payer.</p>
+</section>
+<section id="jobs" class="section">
+  <div class="section-head"><p class="eyebrow">01 / OPPORTUNITÉS</p><h2 data-i18n="jobsTitle">Trouver un emploi</h2><p data-i18n="jobsText">Consultez des sources reconnues pour chercher des offres au Maroc.</p></div>
+  <div class="cards">
+    <article class="card"><span class="card-icon">↗</span><h3>ANAPEC</h3><p data-i18n="anapecText">Agence nationale de promotion de l'emploi et des compétences.</p><a href="https://www.anapec.ma/" target="_blank" rel="noopener">Visiter ANAPEC ↗</a></article>
+    <article class="card"><span class="card-icon">▣</span><h3>Emploi Public</h3><p data-i18n="publicText">Concours et recrutements dans le secteur public.</p><a href="https://www.emploi-public.ma/" target="_blank" rel="noopener">Visiter Emploi Public ↗</a></article>
+  </div>
+</section>
+<section id="learning" class="section alt">
+  <div class="section-head"><p class="eyebrow">02 / COMPÉTENCES</p><h2 data-i18n="learningTitle">Apprendre gratuitement</h2><p data-i18n="learningText">Développez vos compétences avec des ressources accessibles.</p></div>
+  <div class="cards">
+    <article class="card"><span class="card-icon">⌘</span><h3>Microsoft Learn</h3><p data-i18n="learn1">Parcours gratuits sur le numérique, les outils et la technologie.</p><a href="https://learn.microsoft.com/training/" target="_blank" rel="noopener">Explorer les formations ↗</a></article>
+    <article class="card"><span class="card-icon">◎</span><h3>Google Skillshop</h3><p data-i18n="learn2">Formations en marketing numérique et outils Google.</p><a href="https://skillshop.withgoogle.com/" target="_blank" rel="noopener">Explorer Skillshop ↗</a></article>
+  </div>
+</section>
+<section id="cv" class="section">
+  <div class="section-head"><p class="eyebrow">03 / CANDIDATURE</p><h2 data-i18n="cvTitle">Préparer un CV</h2><p data-i18n="cvText">Un bon CV est clair, honnête et adapté au poste visé.</p></div>
+  <div class="tip-box"><ol><li data-i18n="cv1">Indiquez vos coordonnées professionnelles et votre ville.</li><li data-i18n="cv2">Présentez vos expériences, même les stages et projets.</li><li data-i18n="cv3">Ajoutez vos compétences et langues avec un niveau réaliste.</li><li data-i18n="cv4">Relisez et adaptez le CV à chaque candidature.</li></ol></div>
+</section>
+<section id="business" class="section alt">
+  <div class="section-head"><p class="eyebrow">04 / ENTREPRENDRE</p><h2 data-i18n="businessTitle">Soutenir les petites entreprises</h2><p data-i18n="businessText">KHAIRIN veut aider les commerçants, artisans et indépendants à gagner en visibilité.</p></div>
+  <div class="tip-box"><p data-i18n="businessTip">Dans la prochaine version, les entreprises pourront proposer leur activité, présenter leurs services et publier des opportunités. Les annonces seront contrôlées avant publication.</p></div>
+</section>
+<section id="local" class="section">
+  <div class="section-head"><p class="eyebrow">05 / PROXIMITÉ</p><h2 data-i18n="localTitle">Services locaux</h2><p data-i18n="localText">Un espace prévu pour découvrir des services près de chez vous dans les villes marocaines.</p></div>
+  <div class="tip-box"><p data-i18n="localTip">La publication d'annonces locales sera ouverte après la mise en place d'un système de vérification et de signalement.</p></div>
+</section>
+<section id="join" class="join">
+  <p class="eyebrow">KHAIRIN COMMUNITY</p><h2 data-i18n="joinTitle">Construisons de meilleures opportunités, ensemble.</h2>
+  <p data-i18n="joinText">La création de compte sera activée dans une prochaine version sécurisée. Pour le moment, aucun mot de passe ni donnée personnelle n'est collecté sur cette démonstration.</p>
+  <a class="btn gold" href="mailto:contact@khairin.org?subject=KHAIRIN%20-%20Collaboration" data-i18n="contact">Proposer une collaboration</a>
+</section>
+</main>
+<footer><span>☾ KHAIRIN</span><span data-i18n="footer">Un projet indépendant en développement au Maroc.</span><a href="#home">↑</a></footer>
+<script src="app.js"></script>
+</body></html>
