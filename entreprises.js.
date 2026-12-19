@@ -1,0 +1,50 @@
+
+(() => {
+  "use strict";
+
+  const form = document.getElementById("jobForm");
+  const message = document.getElementById("message");
+
+  if (!form) return;
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const data = Object.fromEntries(
+      new FormData(form).entries()
+    );
+
+    const job = {
+      id: Date.now(),
+      ...data,
+      status: "pending",
+      createdAt: new Date().toISOString()
+    };
+
+    try {
+      const jobs = JSON.parse(
+        localStorage.getItem("khairin_pending_jobs") || "[]"
+      );
+
+      jobs.push(job);
+
+      localStorage.setItem(
+        "khairin_pending_jobs",
+        JSON.stringify(jobs)
+      );
+
+      message.textContent =
+        "Merci ! Votre offre est enregistrée en attente de validation par KHAIRIN.";
+
+      message.style.color = "#168052";
+      form.reset();
+
+    } catch (error) {
+      message.textContent =
+        "Une erreur est survenue. Veuillez réessayer.";
+      message.style.color = "#c0392b";
+    }
+  });
+})();
