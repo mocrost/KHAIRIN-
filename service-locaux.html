@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KHAIRIN - Services locaux</title>
+  <link rel="stylesheet" href="services-locaux.css">
+</head>
+<body>
+
+<header>
+  <h1>KHAIRIN</h1>
+  <p>Opportunities for everyone</p>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="entreprises.html">Entreprises</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Services locaux</h2>
+  <p>Trouvez des professionnels et des candidats près de chez vous.</p>
+</section>
+
+<main>
+  <section class="service-card">
+    <h2>Publier une demande de personnel</h2>
+    <p>Publication gratuite, avec validation par KHAIRIN.</p>
+
+    <form id="serviceForm">
+
+      <label>Nom de l'entreprise ou du particulier</label>
+      <input name="name" required>
+
+      <label>Email de contact</label>
+      <input type="email" name="email" required>
+
+      <label>Métier recherché</label>
+      <select name="profession" required>
+        <option value="">Choisir un métier</option>
+        <option>Plombier</option>
+        <option>Électricien</option>
+        <option>Maçon</option>
+        <option>Peintre</option>
+        <option>Chauffeur</option>
+        <option>Cuisinier</option>
+        <option>Serveur</option>
+        <option>Agent de nettoyage</option>
+        <option>Jardinier</option>
+        <option>Autre</option>
+      </select>
+
+      <label>Ville</label>
+      <input name="city" required>
+
+      <label>Type de mission</label>
+      <select name="mission" required>
+        <option value="">Choisir</option>
+        <option>Temps plein</option>
+        <option>Temps partiel</option>
+        <option>Mission ponctuelle</option>
+        <option>Freelance</option>
+      </select>
+
+      <label>Description</label>
+      <textarea name="description" rows="5" required></textarea>
+
+      <button type="submit">Envoyer la demande</button>
+    </form>
+
+    <p id="serviceMessage"></p>
+  </section>
+</main>
+
+<footer>
+  <p>© KHAIRIN - Services locaux</p>
+</footer>
+
+<script src="services-locaux.js"></script>
+</body>
+</html>
